@@ -4,7 +4,9 @@ import type { GitCommit } from '../../../src/analyzers/git/types.js';
 
 describe('detectCommitOutliers', () => {
   it('detects commits exceeding maxCommitFiles and sorts by fileCount descending', () => {
-    const makeFiles = (count: number) =>
+    const makeFiles = (
+      count: number,
+    ): Array<{ path: string; insertions: number; deletions: number }> =>
       Array.from({ length: count }, (_, i) => ({
         path: `src/f${i}.ts`,
         insertions: 1,
