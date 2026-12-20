@@ -24,8 +24,8 @@ describe('Haruspex self-audit', () => {
       output: join(outDir, 'self-audit.json'),
     });
 
-    expect(res.scored.report.overallScore).toBeGreaterThanOrEqual(0);
+    expect(res.scored.report.overallScore).toBeGreaterThan(85);
     expect(res.scored.report.overallScore).toBeLessThanOrEqual(100);
-    expect(res.scored.report.categories.secrets.score).toBeGreaterThanOrEqual(70);
+    expect(res.scored.report.categories.secrets.score).toBe(100);
   }, 20_000);
 });

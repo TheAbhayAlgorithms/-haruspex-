@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-20T07:55:35.990Z",
+  "entries": [
+    {
+      "fingerprint": "370b38d596a7607c",
+      "id": "secrets/high-entropy",
+      "analyzer": "secrets",
+      "severity": "medium",
+      "file": "test/analyzers/secrets/scanner.test.ts",
+      "line": 19,
+      "message": "Potential High-Entropy Secret found in git history (bbf9c60) for test/analyzers/secrets/scanner.test.ts"
+    },
+    {
+      "fingerprint": "e157613e2dd27a6d",
+      "id": "secrets/high-entropy",
+      "analyzer": "secrets",
+      "severity": "medium",
+      "file": "test/analyzers/secrets/filters.test.ts",
+      "line": 16,
+      "message": "Potential High-Entropy Secret found in git history (f2d3d32) for test/analyzers/secrets/filters.test.ts"
+    },
+    {
+      "fingerprint": "d558257cb00e42d6",
+      "id": "secrets/high-entropy",
+      "analyzer": "secrets",
+      "severity": "medium",
+      "file": "test/analyzers/secrets/entropy.test.ts",
+      "line": 12,
+      "message": "Potential High-Entropy Secret found in git history (dcd6d20) for test/analyzers/secrets/entropy.test.ts"
+    }
+  ]
+}
