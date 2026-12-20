@@ -16,3 +16,9 @@ export {
   createGitAnalyzer,
   type GitMetrics,
 } from './git/index.js';
+export {
+  SecretsAnalyzer,
+  analyzeSecrets,
+  createSecretsAnalyzer,
+  type SecretMetrics,
+} from './secrets/index.js';
