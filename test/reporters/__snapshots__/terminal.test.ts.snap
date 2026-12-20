@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TerminalReporter > matches snapshot for full terminal output 1`] = `
+"Haruspex Repository Health Audit (v0.1.0)
+Target: /repo
+Overall Health Score: 97/100
+Findings: 1 active
+┌──────────┬───────┬────────┬──────────┬──────────┬──────┬────────┬─────┐
+│ Category │ Score │ Weight │ Findings │ Critical │ High │ Medium │ Low │
+├──────────┼───────┼────────┼──────────┼──────────┼──────┼────────┼─────┤
+│ git      │ 100   │ 20%    │ 0        │ 0        │ 0    │ 0      │ 0   │
+├──────────┼───────┼────────┼──────────┼──────────┼──────┼────────┼─────┤
+│ deps     │ 88    │ 25%    │ 1        │ 0        │ 1    │ 0      │ 0   │
+├──────────┼───────┼────────┼──────────┼──────────┼──────┼────────┼─────┤
+│ code     │ 100   │ 30%    │ 0        │ 0        │ 0    │ 0      │ 0   │
+├──────────┼───────┼────────┼──────────┼──────────┼──────┼────────┼─────┤
+│ secrets  │ 100   │ 25%    │ 0        │ 0        │ 0    │ 0      │ 0   │
+└──────────┴───────┴────────┴──────────┴──────────┴──────┴────────┴─────┘
+Thresholds: PASSED
+
+Top 1 Fix First
+┌───┬──────────┬──────────┬─────────────────────┬──────────────┬────────┬────────────────────────────────────────────────────────────────────┐
+│ # │ Priority │ Severity │ Rule                │ Location     │ Effort │ Message                                                            │
+├───┼──────────┼──────────┼─────────────────────┼──────────────┼────────┼────────────────────────────────────────────────────────────────────┤
+│ 1 │ 6.00     │ HIGH     │ deps/vulnerable-pkg │ package.json │ small  │ Package lodash@4.17.20 has known vulnerability GHSA-35jh-r3h4-6jhm │
+└───┴──────────┴──────────┴─────────────────────┴──────────────┴────────┴────────────────────────────────────────────────────────────────────┘
+
+Findings by Severity
+
+HIGH (1)
+  - [deps/vulnerable-pkg] package.json: Package lodash@4.17.20 has known vulnerability GHSA-35jh-r3h4-6jhm
+    Evidence: lodash@4.17.20
+    Fix: Upgrade lodash to >= 4.17.21 (effort: small)
+"
+`;

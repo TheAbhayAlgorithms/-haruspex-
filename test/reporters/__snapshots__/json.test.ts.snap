@@ -1,0 +1,117 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`JsonReporter > matches snapshot and produces valid JSON 1`] = `
+"{
+  "schemaVersion": "1.0",
+  "tool": {
+    "name": "haruspex",
+    "version": "0.1.0"
+  },
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "rootDir": "/repo",
+  "overallScore": 98.5,
+  "categories": {
+    "git": {
+      "category": "git",
+      "score": 100,
+      "weight": 0.2,
+      "findingCount": 0,
+      "penalty": 0,
+      "countsBySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "deps": {
+      "category": "deps",
+      "score": 100,
+      "weight": 0.25,
+      "findingCount": 0,
+      "penalty": 0,
+      "countsBySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "code": {
+      "category": "code",
+      "score": 95,
+      "weight": 0.3,
+      "findingCount": 1,
+      "penalty": 5,
+      "countsBySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 1,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "secrets": {
+      "category": "secrets",
+      "score": 100,
+      "weight": 0.25,
+      "findingCount": 0,
+      "penalty": 0,
+      "countsBySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    }
+  },
+  "countsBySeverity": {
+    "info": 0,
+    "low": 0,
+    "medium": 1,
+    "high": 0,
+    "critical": 0
+  },
+  "totalFindings": 1,
+  "suppressedCount": 0,
+  "thresholdEvaluation": {
+    "passed": true,
+    "reasons": []
+  },
+  "topFixFirst": [
+    {
+      "finding": {
+        "id": "code/unreachable",
+        "analyzer": "code",
+        "severity": "medium",
+        "file": "src/util.ts",
+        "line": 14,
+        "message": "Unreachable statement after return",
+        "evidence": "return x;",
+        "fix": "Remove dead code",
+        "effort": "trivial"
+      },
+      "impact": 5,
+      "effortCost": 1,
+      "priorityScore": 5
+    }
+  ],
+  "findings": [
+    {
+      "id": "code/unreachable",
+      "analyzer": "code",
+      "severity": "medium",
+      "file": "src/util.ts",
+      "line": 14,
+      "message": "Unreachable statement after return",
+      "evidence": "return x;",
+      "fix": "Remove dead code",
+      "effort": "trivial"
+    }
+  ]
+}
+"
+`;

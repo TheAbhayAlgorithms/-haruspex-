@@ -1,0 +1,88 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SarifReporter > matches snapshot and produces valid SARIF 2.1.0 structure 1`] = `
+"{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Haruspex",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/haruspex/haruspex",
+          "rules": [
+            {
+              "id": "secrets/aws-access-key",
+              "name": "secrets/aws-access-key",
+              "shortDescription": {
+                "text": "Potential AWS Access Key ID exposed in src/config.ts"
+              },
+              "help": {
+                "text": "Move to environment variable"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "git/long-lived-branch",
+              "name": "git/long-lived-branch",
+              "shortDescription": {
+                "text": "Branch feat/old has been open for 45 days"
+              },
+              "help": {
+                "text": "Merge or delete stale branch"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "secrets/aws-access-key",
+          "level": "error",
+          "message": {
+            "text": "Potential AWS Access Key ID exposed in src/config.ts Fix: Move to environment variable"
+          },
+          "properties": {
+            "analyzer": "secrets",
+            "severity": "critical",
+            "effort": "small",
+            "evidence": "Redacted match: AKIA***K2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config.ts"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "git/long-lived-branch",
+          "level": "note",
+          "message": {
+            "text": "Branch feat/old has been open for 45 days Fix: Merge or delete stale branch"
+          },
+          "properties": {
+            "analyzer": "git",
+            "severity": "info",
+            "effort": "trivial",
+            "evidence": "ageDays=45"
+          }
+        }
+      ]
+    }
+  ]
+}
+"
+`;
