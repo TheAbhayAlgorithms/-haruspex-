@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MarkdownReporter > matches snapshot for PR-comment Markdown output 1`] = `
+"## Haruspex Health Report — **96.4/100** (-3.6 vs previous) (PASS)
+
+- **Active findings:** 1
+- **Trend:** 1 new, 0 resolved
+
+### Category Scores
+
+| Category | Score | Weight | Findings | Critical | High | Medium | Low |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| git | 100 (0) | 20% | 0 | 0 | 0 | 0 | 0 |
+| deps | 100 (0) | 25% | 0 | 0 | 0 | 0 | 0 |
+| code | 88 (-12) | 30% | 1 | 0 | 1 | 0 | 0 |
+| secrets | 100 (0) | 25% | 0 | 0 | 0 | 0 | 0 |
+
+### Top 1 Fix First
+
+| # | Priority | Severity | Rule | Location | Effort | Message |
+| ---: | ---: | --- | --- | --- | --- | --- |
+| 1 | 3.00 | high | \`code/circular-dependency\` | \`src/a.ts\` | medium | Circular dependency detected: src/a.ts -> src/b.ts -> src/a.ts |
+
+<details>
+<summary>All Findings by Severity (1)</summary>
+
+#### HIGH (1)
+
+- **\`code/circular-dependency\`** (src/a.ts): Circular dependency detected: src/a.ts -> src/b.ts -> src/a.ts — _Fix: Break cycle via shared interface_
+
+</details>
+"
+`;
