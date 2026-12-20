@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderTerminalFindings > matches snapshot for top-10 fix list and severity-grouped findings 1`] = `
+"Top 2 Fix First
+┌───┬──────────┬────────────┬────────────────────────┬─────────────────┬─────────┬──────────────────────────────────────────────────────┐
+│ # │ Priority │ Severity   │ Rule                   │ Location        │ Effort  │ Message                                              │
+├───┼──────────┼────────────┼────────────────────────┼─────────────────┼─────────┼──────────────────────────────────────────────────────┤
+│ 1 │ 12.50    │  CRITICAL  │ secrets/aws-access-key │ src/config.ts:4 │ small   │ Potential AWS Access Key ID exposed in src/config.ts │
+├───┼──────────┼────────────┼────────────────────────┼─────────────────┼─────────┼──────────────────────────────────────────────────────┤
+│ 2 │ 2.00     │ LOW        │ git/stale-file         │ src/legacy.ts   │ trivial │ File has not been modified in 220 days               │
+└───┴──────────┴────────────┴────────────────────────┴─────────────────┴─────────┴──────────────────────────────────────────────────────┘
+
+Findings by Severity
+
+ CRITICAL  (1)
+  - [secrets/aws-access-key] src/config.ts:4: Potential AWS Access Key ID exposed in src/config.ts
+    Evidence: Redacted match: AKIA***K2
+    Fix: Move to environment variable (effort: small)
+
+LOW (1)
+  - [git/stale-file] src/legacy.ts: File has not been modified in 220 days
+    Evidence: daysSinceLastChange=220
+    Fix: Review or archive unused file (effort: trivial)"
+`;
