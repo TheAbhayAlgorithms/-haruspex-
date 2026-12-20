@@ -2,10 +2,19 @@
 
 import { Command } from 'commander';
 
+import { registerBaselineCommand } from './commands/baseline.js';
+import { registerExplainCommand } from './commands/explain.js';
+import { registerHookCommand } from './commands/hook.js';
+import { registerInitCommand } from './commands/init.js';
+import { registerScanCommand } from './commands/scan.js';
+import { registerTrendCommand } from './commands/trend.js';
+import { registerCompletionCommand } from './completion.js';
+import { CliError, EXIT_CODES, formatCliError } from './errors.js';
+
 export const VERSION = '0.1.0';
 
 /**
- * Create and configure the Haruspex CLI program.
+ * Create and configure the Haruspex CLI program with all subcommands.
  */
 export function createProgram(): Command {
   const program = new Command();
@@ -15,7 +24,17 @@ export function createProgram(): Command {
     .description(
       'Audit the health of a software repository and produce a ranked, actionable report',
     )
-    .version(VERSION, '-V, --version', 'Output the current version');
+    .version(VERSION, '-V, --version', 'Output the current version')
+    .option('-q, --quiet', 'Suppress progress spinner and non-essential output')
+    .option('-v, --verbose', 'Enable verbose diagnostic logging');
+
+  registerScanCommand(program, VERSION);
+  registerInitCommand(program);
+  registerExplainCommand(program);
+  registerBaselineCommand(program);
+  registerTrendCommand(program);
+  registerHookCommand(program);
+  registerCompletionCommand(program);
 
   return program;
 }
@@ -28,5 +47,11 @@ const isDirectExecution =
 
 if (isDirectExecution) {
   const program = createProgram();
-  await program.parseAsync(process.argv);
+  try {
+    await program.parseAsync(process.argv);
+  } catch (error) {
+    const verbose = Boolean(program.opts<{ verbose?: boolean }>().verbose);
+    process.stderr.write(`${formatCliError(error, verbose)}\n`);
+    process.exitCode = error instanceof CliError ? error.exitCode : EXIT_CODES.CLI_ERROR;
+  }
 }
