@@ -1,4 +1,10 @@
 export {
+  CodeAnalyzer,
+  analyzeCodebase,
+  createCodeAnalyzer,
+  type CodeMetrics,
+} from './code/index.js';
+export {
   DepsAnalyzer,
   analyzeDependencies,
   createDepsAnalyzer,
