@@ -1,3 +1,4 @@
+import { toPosixPath } from '../core/paths.js';
 import type { Finding, Severity } from '../core/types.js';
 
 import type { Reporter, ReporterInput } from './types.js';
@@ -79,7 +80,7 @@ function buildResult(finding: Finding): SarifResult {
     result.locations = [
       {
         physicalLocation: {
-          artifactLocation: { uri: finding.file },
+          artifactLocation: { uri: toPosixPath(finding.file) },
           ...(finding.line !== undefined ? { region: { startLine: finding.line } } : {}),
         },
       },
