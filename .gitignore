@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Haruspex local state
+.haruspex/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
