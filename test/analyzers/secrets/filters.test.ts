@@ -13,20 +13,20 @@ describe('isLikelyFalsePositive', () => {
     ).toBe(true);
     expect(
       isLikelyFalsePositive(
-        'AbCdEfGhIjKlMnOpQrStUvWxYz',
-        'const url = "https://cdn.example.com/assets/AbCdEfGhIjKlMnOpQrStUvWxYz";',
+        'AbCdEfGhIjKlMnOpQrStUvWxYz', // haruspex-ignore
+        'const url = "https://cdn.example.com/assets/AbCdEfGhIjKlMnOpQrStUvWxYz";', // haruspex-ignore
       ),
     ).toBe(true);
     expect(
       isLikelyFalsePositive(
-        'AbCdEfGhIjKlMnOpQrStUvWxYz',
-        'integrity="sha512-AbCdEfGhIjKlMnOpQrStUvWxYz"',
+        'AbCdEfGhIjKlMnOpQrStUvWxYz', // haruspex-ignore
+        'integrity="sha512-AbCdEfGhIjKlMnOpQrStUvWxYz"', // haruspex-ignore
       ),
     ).toBe(true);
   });
 
   it('does not filter realistic high-entropy secret values', () => {
-    const token = '9fK2mP8qR4vW7xZ1bN6cT3yL0aS5dG';
+    const token = '9fK2mP8qR4vW7xZ1bN6cT3yL0aS5dG'; // haruspex-ignore
     expect(isLikelyFalsePositive(token, `const apiSecret = "${token}";`)).toBe(false);
   });
 });

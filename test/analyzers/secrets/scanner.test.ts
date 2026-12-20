@@ -16,7 +16,7 @@ describe('working-tree secret scanner', () => {
   it('detects pattern secrets and high-entropy tokens while respecting allowlist and filters', () => {
     const awsKey = ['AKIA', 'Z9X8C7V6B5N4M3K2'].join('');
     const ignoredAws = ['AKIA', '1234567890ABCDEF'].join('');
-    const entropySecret = '9fK2mP8qR4vW7xZ1bN6cT3yL0aS5dG';
+    const entropySecret = '9fK2mP8qR4vW7xZ1bN6cT3yL0aS5dG'; // haruspex-ignore
     const uuid = '550e8400-e29b-41d4-a716-446655440000';
 
     const content = [

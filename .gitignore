@@ -14,7 +14,8 @@ coverage/
 *.log
 
 # Haruspex local state
-.haruspex/
+.haruspex/*
+!.haruspex/baseline.json
 
 # OS & Editor
 .DS_Store

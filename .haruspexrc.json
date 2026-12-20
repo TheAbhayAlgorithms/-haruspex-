@@ -1,0 +1,19 @@
+{
+  "ignore": ["coverage/**", "dist/**"],
+  "thresholds": {
+    "minScore": 85,
+    "failOn": "high"
+  },
+  "rules": {
+    "git/low-bus-factor": { "enabled": false },
+    "deps/duplicate-version": { "enabled": false },
+    "code/dead-export": { "enabled": false },
+    "code/todo-debt": { "enabled": false },
+    "code/duplicate-code": { "enabled": false }
+  },
+  "code": {
+    "maxCyclomatic": 24,
+    "maxCognitive": 40,
+    "maxFunctionLines": 120
+  }
+}
