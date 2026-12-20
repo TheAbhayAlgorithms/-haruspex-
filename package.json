@@ -10,6 +10,30 @@
     "haruspex": "./dist/index.js"
   },
   "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheAbhayAlgorithms/-haruspex-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheAbhayAlgorithms/-haruspex-/issues"
+  },
+  "homepage": "https://github.com/TheAbhayAlgorithms/-haruspex-#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -20,6 +44,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm test",
     "prepare": "husky"
   },
   "keywords": [
