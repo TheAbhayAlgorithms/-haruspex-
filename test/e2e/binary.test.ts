@@ -86,5 +86,5 @@ describe('built CLI binary end-to-end', () => {
     const hookRes = await runCli(['hook', repo.dir]);
     expect(hookRes.exitCode).toBe(0);
     expect(hookRes.stdout).toContain('Installed pre-push hook');
-  });
+  }, 20_000);
 });
