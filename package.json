@@ -32,6 +32,15 @@
     "git"
   ],
   "license": "MIT",
+  "lint-staged": {
+    "*.{ts,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
     "chalk": "^5.4.1",
     "cli-table3": "^0.6.5",
