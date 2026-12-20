@@ -1,0 +1,92 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HtmlReporter > matches snapshot for self-contained HTML output 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haruspex Health Report</title>
+<style>
+  :root { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; background: #f8fafc; }
+  body { margin: 0; padding: 24px; max-width: 1200px; margin-inline: auto; }
+  h1, h2 { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .score { font-size: 2rem; font-weight: 700; }
+  .muted { color: #64748b; font-size: 0.9rem; }
+  .heatmap-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .heatmap-cell { border-radius: 8px; padding: 10px; color: #fff; min-height: 54px; overflow: hidden; }
+  .heatmap-file { font-weight: 600; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .heatmap-meta { font-size: 0.75rem; opacity: 0.9; }
+  .sev-critical { background: #dc2626; }
+  .sev-high { background: #ea580c; }
+  .sev-medium { background: #ca8a04; }
+  .sev-low { background: #0284c7; }
+  .sev-info { background: #64748b; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 0.75rem; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; user-select: none; }
+</style>
+</head>
+<body>
+<header class="card">
+  <h1>Haruspex Repository Health Report</h1>
+  <p class="muted">Target: /repo · Generated: 2026-01-01T00:00:00.000Z · Version: 0.1.0</p>
+  <div class="score">93.8/100</div>
+  <p class="muted">1 active finding(s) · Thresholds: FAILED</p>
+</header>
+<section class="grid">
+<div class="card"><div class="muted">GIT</div><div class="score">100</div><div class="muted">0 finding(s)</div></div>
+<div class="card"><div class="muted">DEPS</div><div class="score">100</div><div class="muted">0 finding(s)</div></div>
+<div class="card"><div class="muted">CODE</div><div class="score">100</div><div class="muted">0 finding(s)</div></div>
+<div class="card"><div class="muted">SECRETS</div><div class="score">75</div><div class="muted">1 finding(s)</div></div>
+</section>
+<section class="card">
+<h2>Hotspot Treemap</h2>
+<div class="heatmap-grid">
+<div class="heatmap-cell sev-critical" style="grid-column: span 3;" title="src/billing.ts — 1 finding(s), risk 25"><div class="heatmap-file">src/billing.ts</div><div class="heatmap-meta">1 issue(s) · risk 25</div></div>
+</div>
+</section>
+<section class="card">
+<h2>Findings (Click headers to sort)</h2>
+<table id="findings-table" class="sortable-table">
+<thead><tr><th data-col="0" data-type="num">Priority</th><th data-col="1" data-type="str">Severity</th><th data-col="2" data-type="str">Analyzer</th><th data-col="3" data-type="str">Rule</th><th data-col="4" data-type="str">Location</th><th data-col="5" data-type="str">Effort</th><th data-col="6" data-type="str">Message</th></tr></thead>
+<tbody>
+<tr><td data-val="12.5">12.50</td><td><span class="badge sev-critical">critical</span></td><td>secrets</td><td><code>secrets/stripe-key</code></td><td><code>src/billing.ts:8</code></td><td>small</td><td>Potential Stripe API Key exposed in src/billing.ts</td></tr>
+</tbody>
+</table>
+</section>
+<script>
+(() => {
+  const table = document.getElementById('findings-table');
+  if (!table) return;
+  const headers = table.querySelectorAll('th[data-col]');
+  let sortCol = 0;
+  let asc = false;
+  headers.forEach((th) => {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', () => {
+      const col = Number(th.dataset.col);
+      const type = th.dataset.type || 'str';
+      asc = sortCol === col ? !asc : true;
+      sortCol = col;
+      const tbody = table.querySelector('tbody');
+      if (!tbody) return;
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        const av = a.children[col]?.getAttribute('data-val') ?? a.children[col]?.textContent ?? '';
+        const bv = b.children[col]?.getAttribute('data-val') ?? b.children[col]?.textContent ?? '';
+        const cmp = type === 'num' ? Number(av) - Number(bv) : av.localeCompare(bv);
+        return asc ? cmp : -cmp;
+      });
+      rows.forEach((r) => tbody.appendChild(r));
+    });
+  });
+})();
+</script>
+</body>
+</html>
+"
+`;
